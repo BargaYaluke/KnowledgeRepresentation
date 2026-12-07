@@ -1,6 +1,6 @@
 /* Exercise the actual room camera with public-shaped projections. Run with
    PLAYWRIGHT_MODULE as for the other browser tests. Optionally use
-   ABYSS_SCREENSHOTS=docs to write an atlas and a standing/hidden comparison. */
+   ABYSS_SCREENSHOTS=artifacts/screenshots to write an atlas and a standing/hidden comparison. */
 'use strict';
 const project=require('./project_paths.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');

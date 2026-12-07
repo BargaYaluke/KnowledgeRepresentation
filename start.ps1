@@ -1,4 +1,4 @@
-# Run from any working directory. setup.ps1 installs both SWI and Pyperplan.
+# Launch the configured project environment from any working directory.
 param([ValidateSet('web','text')][string]$Mode = 'web')
 $ErrorActionPreference = 'Stop'
 $entry = if ($Mode -eq 'text') { 'src/play_zh.pl' } else { 'src/web_server.pl' }

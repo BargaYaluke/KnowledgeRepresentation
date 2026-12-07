@@ -1,4 +1,4 @@
-# Bootstrap the Windows x64 runtime inside the named Conda environment.
+# Install the SWI-Prolog runtime inside the active project environment.
 $ErrorActionPreference = 'Stop'
 $envName = 'abyss-archive'
 $swiplVersion = '11.0.1'
@@ -12,25 +12,17 @@ function Confirm-Exit([string] $Step) {
 if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem) {
     throw 'This setup script requires Windows x64 and Conda.'
 }
-$envJson = conda env list --json
-Confirm-Exit 'Listing Conda environments'
-$existing = ($envJson | Out-String | ConvertFrom-Json).envs |
-    Where-Object { (Split-Path $_ -Leaf) -eq $envName }
-if (-not $existing) {
-    conda create -y --override-channels -c conda-forge -n $envName python=3.12.16 pip 7zip=26.06
-    Confirm-Exit 'Creating environment'
+if (-not $env:CONDA_PREFIX -or (Split-Path -Leaf $env:CONDA_PREFIX) -ne $envName) {
+    throw 'Activate abyss-archive first. On a fresh checkout, run conda env create --file environment.yml, then conda activate abyss-archive.'
 }
-
-$envPath = (conda run -n $envName python -I -c "import sys; print(sys.prefix)" | Out-String).Trim()
-Confirm-Exit 'Locating environment'
+$envPath = $env:CONDA_PREFIX
 $pythonExe = Join-Path $envPath 'python.exe'
 $extractor = Join-Path $envPath 'bin/7z.exe'
-if (-not (Test-Path -LiteralPath $extractor)) {
-    conda install -y --override-channels -c conda-forge -n $envName 7zip=26.06
-    Confirm-Exit 'Installing archive extractor'
+if (-not (Test-Path -LiteralPath $pythonExe) -or -not (Test-Path -LiteralPath $extractor)) {
+    throw 'Missing Conda dependencies. From the project directory, run conda env update --file environment.yml.'
 }
-& $pythonExe -I -m pip install --isolated 'pyperplan==2.1'
-Confirm-Exit 'Installing Pyperplan'
+& $pythonExe -I -c 'import pyperplan'
+Confirm-Exit 'Checking the planner installed by environment.yml'
 
 $dist = Join-Path $envPath 'Library/swipl'
 $marker = Join-Path $dist '.abyss-distribution'
@@ -66,4 +58,5 @@ $version = & $swipl --version
 Confirm-Exit 'Checking SWI-Prolog version'
 if ($version -notlike "* $swiplVersion *") { throw "Unexpected SWI-Prolog build: $version" }
 Write-Output "$version | $envPath"
-Write-Output 'From the project directory, run .\start.ps1 for the web game, or .\start.ps1 -Mode text for the Chinese terminal.'
+Write-Output 'Start the server from the project directory, then open http://127.0.0.1:8042/'
+Write-Output 'swipl -q -s src/web_server.pl -g web_server:serve -t halt'

@@ -1,0 +1,10 @@
+name: abyss-archive
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - pip
+  - 7zip=26.06
+  - pip:
+      - pyperplan==2.1

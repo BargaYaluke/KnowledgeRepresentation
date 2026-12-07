@@ -1,5 +1,5 @@
 /* Checks the public scene renderer without creating a game or changing a save.
-   Set ABYSS_SCREENSHOTS=docs to save the security-unit identification plate. */
+   Set ABYSS_SCREENSHOTS=artifacts/screenshots to save the security-unit identification plate. */
 'use strict';
 const project=require('./project_paths.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
