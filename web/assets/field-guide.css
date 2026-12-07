@@ -1,0 +1,65 @@
+/* Readable shipboard records with a common measure and a single reading order. */
+#overlay:is([data-view=intel],[data-view=power]){
+  width:min(480px,calc(100vw - 24px));box-sizing:border-box;max-height:90dvh;
+  border:1px solid #67867f;border-radius:5px;background:#13272d;color:#e0ece2;
+  box-shadow:0 15px 56px #020f14a8;
+}
+#overlay:is([data-view=intel],[data-view=power]) .modal-inner{
+  background:linear-gradient(145deg,#20383c,#14282d 54%);border-top:2px solid #b39e78;
+  padding:clamp(16px,2.3vw,26px);
+}
+#overlay:is([data-view=intel],[data-view=power]) .modal-top .stationery-label{
+  color:#a7c6bb;font:600 12px/1.4 var(--text);letter-spacing:.09em;
+}
+#overlay:is([data-view=intel],[data-view=power]) #modal-title{color:#fff0cd;font-size:clamp(23px,2.8vw,31px);margin:6px 0 16px}
+#overlay:is([data-view=intel],[data-view=power]) .modal-foot{border-color:#435c5e;margin-top:16px;padding-top:12px}
+#overlay:is([data-view=intel],[data-view=power]) button{color:#d6e5dc;background:#263d40;border-color:#718b7e}
+#overlay:is([data-view=intel],[data-view=power]) button.gold{background:#d4bd8e;color:#20312e;border-color:#edcd91}
+#overlay:is([data-view=intel],[data-view=power]) button:is(:hover,:focus-visible){border-color:#f1d99b}
+.watch-levels{list-style:none;padding:0;margin:0}
+.watch-tier-title strong{font:650 16px/1.45 var(--text);color:#f1edd9}
+.watch-levels p{margin:3px 0 0;font:15px/1.55 var(--text);color:#c5d7d1;overflow-wrap:anywhere}
+.watch-gauge{padding:10px 12px;border:1px solid #587077;border-radius:3px;background:#11262b}
+.watch-reading,.watch-tier-title,.watch-causes>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.watch-reading strong{color:#ffd79c;font:650 19px/1.2 var(--text)}
+.watch-value{white-space:nowrap;color:#c0cac1;font:600 14px/1.25 var(--mono)}
+.watch-meter{display:grid;grid-template-columns:repeat(var(--segments),minmax(0,1fr));gap:3px;margin:9px 0 7px}
+.watch-meter i{height:6px;background:#344d53;border-radius:1px}
+.watch-meter .filled{background:#dbb275}
+.watch-next{margin:0;color:#d5e0d1;font:14px/1.45 var(--text)}
+.watch-levels{margin:10px 0 13px}
+.watch-levels li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;column-gap:8px;padding:7px 9px;border-left:2px solid transparent}
+.watch-levels li.current{background:#304448;border-color:#d0b079;border-radius:2px}
+.watch-grade{color:#adc3b8;font:600 18px/1.35 var(--mono);text-align:center}
+.current .watch-grade{color:#f1ce94}
+.watch-tier-title small{font:600 12px/1.2 var(--text);color:#f3d398}
+.watch-levels p{font-size:14px;line-height:1.5;margin:1px 0}
+.watch-causes{margin:0;border-top:1px solid #435c5e;padding-top:10px}
+.watch-causes h3{margin:0 0 5px;font:650 13px/1.4 var(--text);letter-spacing:.05em;color:#c8bb97}
+.watch-causes>div{padding:2px 0;color:#c5d7d1;font:14px/1.5 var(--text)}
+.watch-causes b{color:#ebc58a;white-space:nowrap;font:600 14px/1.4 var(--mono)}
+.power-charge .watch-reading strong{color:#c3e6d4}
+.power-charge .watch-meter .filled{background:#93ceb7}
+.power-list{margin:14px 0 0}
+.power-list h3{margin:0;padding-bottom:4px;border-bottom:1px solid #465f5f;color:#cbbf9f;font:650 14px/1.5 var(--text)}
+.power-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:7px 0}
+.power-row strong{font:550 15px/1.45 var(--text);color:#e1e8dc}
+.power-row small{display:block;color:#b8cfc4;font:13px/1.45 var(--text)}
+.power-row b{color:#f2cc98;white-space:nowrap;font:600 15px/1.45 var(--mono)}
+.power-list:last-child .power-row b{color:#a8dbbe}
+#objectives li:is([data-status=failed],[data-status=missed]){color:#dfad97}
+#objectives li:is([data-status=failed],[data-status=missed])::after{content:'×';color:#efaa90}
+/* In compact landscape, the list grows with its own text. A longer station
+   or hull name must never run outside the HUD or cover the crew controls. */
+@media(orientation:landscape) and (max-height:520px){
+ #field-glass .manifest{width:clamp(130px,26vw,202px);max-width:none}
+ #field-glass .manifest .manifest-label{min-height:0;padding:2px 4px;font-size:12px}
+ #field-glass #objectives{position:static;white-space:normal;padding:0 4px;line-height:1.3}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #field-glass .manifest{max-width:calc(100vw - clamp(145px,41vw,200px) - 30px)}
+}
+@media(max-height:490px){
+ #overlay:is([data-view=intel],[data-view=power]) .modal-inner{padding:12px 17px}
+ .watch-levels li{padding-block:5px}
+}

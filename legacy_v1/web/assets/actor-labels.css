@@ -1,0 +1,26 @@
+/* The room canvas is centered and uses object-fit: cover on narrow screens.
+   Match its 2:1 image plane so labels stay under their sprites on both layouts. */
+.porthole { container-type: size; }
+.cast-labels {
+  position: absolute;
+  top: 78.5%;
+  left: 50%;
+  width: max(100cqw, 200cqh);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cast-tag {
+  --cast-color: #f8d996;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(12px, 1.45cqw, 16px);
+  line-height: 1.35;
+  padding: 0 .35em;
+  background: #0a1d26ec;
+  color: var(--cast-color);
+  border-bottom: 2px solid var(--cast-color);
+}
+.cast-engineer { --cast-color: #9bd9f2; }
+.cast-hauler { --cast-color: #ffbd74; }
+.cast-technician { --cast-color: #c8ddbd; }

@@ -1,0 +1,34 @@
+.actions button.action-priority {
+  background: #18363a;
+  border-color: #71c7ae;
+  color: #caf4d7;
+  box-shadow: inset 3px 0 #71c7ae;
+  padding-inline: 12px;
+}
+.wait-preview {
+  flex: 0 1 100%;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.wait-preview summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 7px;
+}
+.wait-preview summary small {
+  color: var(--muted);
+  margin-inline-start: .65em;
+}
+.wait-preview summary:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+.wait-preview[open] {
+  border-inline-start: 2px solid #466c6e;
+  padding-inline-start: 10px;
+}
+.wait-preview p { margin-block-end: 4px; }
+.wait-preview button { margin-block: 3px 4px; }
+.wait-danger summary, .wait-danger p:first-of-type { color: #ffae87; }

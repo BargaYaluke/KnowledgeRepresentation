@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071622" />
+    <title>深渊档案 · 深海潜航</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      href="/assets/fusion-pixel.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css?v=73b3d0fdd7" />
+    <link rel="stylesheet" href="/assets/entry-film.css?v=c99ac2fa0c" />
+    <link rel="stylesheet" href="/assets/actor-labels.css?v=d539bd2b3f" />
+    <link rel="stylesheet" href="/assets/turn-choices.css?v=7cd1ce74f6" />
+    <script defer src="/assets/scene.js?v=e752bac4c5"></script>
+    <script defer src="/assets/room-briefs.js?v=b921f9ddc5"></script>
+    <script defer src="/assets/turn-choices.js?v=2c21cdbc6c"></script>
+    <script defer src="/app.js?v=582ac9b438"></script>
+  </head>
+  <body>
+    <main id="title-screen" class="screen title-screen">
+      <canvas id="title-canvas" aria-hidden="true"></canvas>
+      <img id="title-art" src="/assets/pixel-title.png" alt="" />
+      <div class="title-shade"></div>
+      <div class="title-top">
+        <span class="station-brand"><i data-glyph="sonar"></i>海底观测站</span>
+        <span id="connection"><b></b><span>连接中</span></span>
+      </div>
+      <div class="title-content">
+        <h1>深渊档案</h1>
+        <p class="premise">
+          海底站出了事故。潜入档案室，<br
+            class="wide-only"
+          />把记录事故的黑匣子带回水面。
+        </p>
+        <div class="menu">
+          <button id="start" class="menu-button primary" disabled>
+            <i data-glyph="play"></i><span>开始潜航</span
+            ><span class="menu-arrow">→</span>
+          </button>
+          <button id="new-game" class="menu-button" hidden>
+            <i data-glyph="restart"></i>新开一局
+          </button>
+          <button class="menu-button" data-open="settings">
+            <i data-glyph="gear"></i>游戏设置
+          </button>
+        </div>
+      </div>
+      <footer class="title-footer">
+        <span><kbd>Enter</kbd> 进入潜航</span
+        ><button id="title-guide" class="link">
+          <i data-glyph="book"></i> 潜水手册
+        </button>
+      </footer>
+    </main>
+
+    <main id="play-screen" class="screen play-screen" hidden>
+      <div class="console">
+        <header class="hud">
+          <div class="location">
+            <i data-glyph="pin"></i>
+            <h1 id="room-name" tabindex="-1">潜艇泊位</h1>
+          </div>
+          <div class="hud-vitals">
+            <div class="oxygen">
+              <span>氧气</span><strong id="oxygen">18</strong><span>/20</span
+              ><meter id="air-meter" min="0" max="20" low="6" value="18">
+                18
+              </meter>
+            </div>
+            <div class="turn">
+              <span>回合</span><strong id="turn">00</strong>
+            </div>
+          </div>
+        </header>
+        <section class="porthole" aria-label="潜水现场">
+          <canvas
+            id="room-canvas"
+            width="384"
+            height="192"
+            role="img"
+            aria-label="当前潜水现场"
+          ></canvas>
+          <div class="room-tools">
+            <button data-open="inspect" class="glass-button">
+              <i data-glyph="scan"></i>勘察
+            </button>
+          </div>
+        </section>
+        <div class="radio-strip">
+          <i data-glyph="radio"></i>
+          <p id="forecast"></p>
+        </div>
+        <section class="command-deck" aria-label="行动控制">
+          <div class="moves-area">
+            <h2>移动</h2>
+            <div id="moves" class="move-list"></div>
+          </div>
+          <div class="interaction-area">
+            <h2>现场行动</h2>
+            <div id="actions" class="actions"></div>
+          </div>
+        </section>
+        <nav class="utility-bar" aria-label="潜航工具">
+          <button data-open="map">
+            <i data-glyph="map"></i>舱图<kbd>M</kbd>
+          </button>
+          <button data-open="equipment">
+            <i data-glyph="case"></i>装备<kbd>I</kbd>
+          </button>
+          <button data-open="comms">
+            <i data-glyph="radio"></i>通信<kbd>C</kbd>
+          </button>
+          <button data-open="settings">
+            <i data-glyph="gear"></i>设置<kbd>Esc</kbd>
+          </button>
+        </nav>
+      </div>
+    </main>
+
+    <main id="end-screen" class="screen end-screen" hidden>
+      <section class="debrief">
+        <div class="debrief-icon"><i data-glyph="file"></i></div>
+        <p class="kicker">潜航报告</p>
+        <h1 id="end-title" tabindex="-1"></h1>
+        <div id="end-stat" class="end-stat"></div>
+        <div id="end-report"></div>
+        <div class="end-actions">
+          <button class="primary" id="replay">再次潜航</button
+          ><button id="end-menu">主菜单</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="overlay" aria-labelledby="dialog-heading">
+      <div class="dialog-header">
+        <h2 id="dialog-heading"></h2>
+        <button id="close" class="close" aria-label="关闭窗口">×</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div class="connection-error" id="error-panel" role="alert" hidden>
+      <span id="error-message"></span><button id="sync">同步进度</button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <span class="sr-only" id="announcement" aria-live="polite"></span>
+  </body>
+</html>

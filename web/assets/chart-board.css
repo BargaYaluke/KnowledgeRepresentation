@@ -1,0 +1,73 @@
+/* The same deep teal instrument glass carries both the detailed plan and its
+   deck repeater. Only the return control accepts input on the detailed plan. */
+#map-box{--chart-ink:#d7e8de;--chart-edge:clamp(14px,2.6vw,44px);position:relative;isolation:isolate;
+ overflow:hidden;background:#0d232a;color:var(--chart-ink);font-family:var(--text,sans-serif)}
+#map-box:not([hidden]){display:block;min-width:0;min-height:0;aspect-ratio:auto}
+.chart-viewport{width:100%;height:100%;position:relative;overflow:hidden;cursor:default;isolation:isolate;
+ background-color:#0c232a;background-image:radial-gradient(#81bcac23 .8px,transparent .95px),
+ radial-gradient(ellipse at 47% 47%,#16353a 0%,#0e282f 53%,#0a2027 100%);background-size:26px 26px,cover}
+/* Low-contrast depth contours stay at the perimeter, clear of the rooms. */
+.chart-viewport::before,.chart-viewport::after{content:"";position:absolute;inset:0;pointer-events:none}
+.chart-viewport::before{
+ background:repeating-radial-gradient(ellipse 45% 62% at 110% 110%,transparent 0 12px,#79aaa825 13px,transparent 14px 25px);
+ mask-image:radial-gradient(ellipse 49% 56% at 108% 110%,#000 0%,#000a 55%,transparent 100%)}
+.chart-viewport::after{z-index:0;
+ background:repeating-radial-gradient(ellipse 45% 43% at -12% -15%,transparent 0 16px,#73978a19 17px,transparent 18px 29px);
+ mask-image:radial-gradient(ellipse 60% 56% at -12% -15%,#000 10%,transparent 100%)}
+.chart-drawing{position:absolute;inset:0;z-index:1;transform-origin:0 0;pointer-events:none}
+#map-box #board,#map-box #room-targets{position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none;pointer-events:none}
+#map-box #board{display:block;image-rendering:auto}
+#map-box #room-targets{user-select:none}
+#room-targets .chart-room{position:absolute;display:block;transform:translate(-50%,-50%);text-align:center;
+ font-family:var(--text,sans-serif);font-weight:650;line-height:1.12;white-space:nowrap;color:#cfe5da}
+#room-targets .chart-room[data-known=false]{font-family:Consolas,monospace;font-weight:500;letter-spacing:.06em;color:#a7c4b8}
+#room-targets .chart-room[data-here=true]{color:#f3f5da}
+.chart-meter,.chart-back,.chart-legend{position:absolute;z-index:2}
+.chart-meter{top:max(var(--chart-edge),env(safe-area-inset-top));left:max(var(--chart-edge),env(safe-area-inset-left));display:flex;
+ gap:10px;align-items:center;height:44px;line-height:1;letter-spacing:.05em;color:#d4e4d7;
+ font-size:clamp(15px,1.2vw,20px);font-weight:580;font-variant-numeric:tabular-nums}
+.chart-meter::before{content:"";display:block;width:.64em;height:.64em;transform:rotate(45deg);background:#bde7c8;
+ border:2px solid #152e31;outline:1px solid #91bfae}
+#map-box .chart-back{top:max(var(--chart-edge),env(safe-area-inset-top));right:max(var(--chart-edge),env(safe-area-inset-right));
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 14px;line-height:1.3;cursor:pointer;
+ background:#18343ad9;border:1px solid #61877f;border-radius:3px;color:#e7efdd;font:600 clamp(15px,1.2vw,18px)/1.3 var(--text,sans-serif)}
+.chart-back::before{content:"";width:9px;height:9px;border:solid #aed6c7;border-width:0 0 2px 2px;transform:rotate(45deg)}
+#map-box .chart-back:hover,#map-box .chart-back:focus-visible{background:#254641;border-color:#d8c693}
+#map-box .chart-back:focus-visible{outline:2px solid #e9cb91;outline-offset:2px}
+.chart-legend{bottom:max(var(--chart-edge),env(safe-area-inset-bottom));left:max(var(--chart-edge),env(safe-area-inset-left));
+ right:max(var(--chart-edge),env(safe-area-inset-right));display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+ gap:12px 24px;color:#d4e4d9;font-size:clamp(15px,1.22vw,19px);line-height:1.45;pointer-events:none}
+.chart-keys,.chart-team{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(12px,1.65vw,28px)}
+.chart-team{color:#bdd6c9;font-variant-numeric:tabular-nums}
+.chart-legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-shadow:0 1px 3px #092026}
+.chart-keys span::before{content:"";box-sizing:border-box;width:18px;height:12px;border:1.5px solid #a0cfc3;border-radius:1px}
+.chart-keys .key-here::before{background:#345950;border:2px solid #d4efcf}
+.chart-keys .key-seen::before{background:#253f41;box-shadow:inset 0 0 0 1px #253f41,inset 0 0 0 2px #527770}
+.chart-keys .key-peek::before{background:#152f35;border-color:#85a99f}
+.chart-keys .key-fog::before{background:#0d242b;border-style:dashed}
+.chart-keys .key-seal::before{content:"×";height:14px;width:14px;border:1px solid #e6a377;border-radius:50%;color:#ffd2a7;
+ font:700 14px/11px Arial,sans-serif;text-align:center}
+.chart-keys .key-guard::before{background:#432e32;border:2px solid #ff897d}
+.chart-keys .key-scanner::before{width:10px;height:10px;border:1px solid #f4c485;background:#d39b60;border-radius:50%}
+.chart-crew::before{content:"";height:9px;width:12px;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);background:#8cdbca}
+.chart-crew[data-crew=qiao]::before{background:#f4be82}
+.chart-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.chart-keys [hidden]{display:none!important}
+@media(max-width:650px){
+ #map-box{--chart-edge:15px}.chart-legend{font-size:15px;gap:10px}.chart-keys{gap:7px 14px}.chart-keys span{gap:5px}
+ .chart-keys span::before{width:14px;height:10px}.chart-keys .key-seal::before,.chart-keys .key-scanner::before{height:13px;width:13px}
+ .chart-team{gap:15px;font-size:14px}.chart-meter,.chart-back{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:450px){
+ #map-box{--chart-edge:9px}.chart-legend{gap:4px 16px;font-size:14px}.chart-keys,.chart-team{gap:3px 10px}
+}
+@media(forced-colors:active){
+ #room-targets .chart-room{background:Canvas;color:CanvasText}
+ #room-targets .chart-room[data-here=true]{background:Highlight;color:HighlightText}
+ #map-box canvas{forced-color-adjust:none}
+}
+button.danger-action{border-color:#ba7760;color:#faaf95}
+.cover-mark{margin-right:auto;margin-left:.55rem;font-size:.78rem;color:#aac6b4}.cover-mark:empty{display:none}
+#room-targets .chart-radar,.chart-keys .key-radar::before{border:1px solid #81e2e8;border-radius:50%;background:#102c36;color:#c1f2ed}
+#room-targets .chart-radar{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:16px;height:16px;font:600 11px/1 var(--text,sans-serif);box-shadow:0 0 0 1px #0a222a}
+.chart-keys .key-radar::before{width:12px;height:12px;box-shadow:inset 0 0 0 2px #102c36,inset 0 0 0 4px #9ce3e9}

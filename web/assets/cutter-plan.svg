@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 235" fill="none" stroke-linejoin="round">
+<defs><pattern id="g" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M0 2v-2h2" stroke="#718982" opacity=".4" stroke-width="1"/></pattern>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0v6" stroke="#a3afa1" stroke-width="1" opacity=".45"/></pattern>
+<linearGradient id="hull" x2="0" y2="1"><stop stop-color="#354b49"/><stop offset="1" stop-color="#192c2d"/></linearGradient></defs>
+<rect width="690" height="235" fill="url(#g)"/><g stroke="#73938a" opacity=".55" stroke-width=".7"><path stroke-dasharray="9 4 2 4" d="M12 132h658M386 20v192"/><path d="M45 181v19m0-9h581m0-9v18M99 183v12m434-10v10M635 61h20m-10 0v108m-8 0h19"/><path d="m48 188-3 3 3 3m575-6 3 3-3 3"/></g>
+<g stroke="#b5c1ac" stroke-width="1.7">
+<path d="m69 121-29-14 7 17 23 10-24 8-5 13 30-12" fill="#283a38"/>
+<path d="m98 108-11-28 20 2 24 25m-34 36-12 25h18l34-23" fill="url(#h)"/>
+<path d="M68 122c29-2 51-9 91-18 49-12 125-19 240-19 88-1 154 7 200 29 14 7 24 12 27 17-3 4-16 13-39 20-52 17-118 21-206 21-98-1-184-8-243-19-42-8-59-15-70-16z" fill="url(#hull)"/>
+<path d="M69 137c111 15 198 23 308 23 103 0 171-7 228-23l17-5c-13 11-34 19-61 25-46 11-107 15-180 15-121-2-215-10-274-25z" fill="url(#h)"/>
+<path d="m245 94 10-12h40l-4 8m31-2 4-28 9-4h40l9 12 12 17M341 55V41h4v14m17 1V32h13v4h-9v20M397 85l8-9h46l9 12"/>
+<path d="M329 62h43l6 9h-49z" fill="#283e3e"/>
+<path d="M149 107q-10 20 1 46m27-53q-8 27 3 57m83-66q-9 43 6 74m169-79q18 45 2 84m78-78q17 36 3 72m67-54q14 24-2 41" stroke="#79948c" stroke-width="1"/>
+<path d="m235 121 78-6 10 4-88 14zm136-1 20-5h64l7 6-79 11z" fill="#455d55"/>
+<path d="M249 172v5h241l8-9" stroke="#8ba297"/>
+<path d="M472 112h36v22h-36z" fill="#283837"/><circle cx="480" cy="123" r="3"/><circle cx="499" cy="123" r="3"/>
+<path d="M426 94h-56m-6 0h-22m-80 6-58 6" stroke="#7c9689"/>
+<g stroke="#d9a476" fill="#7f674a"><circle cx="544" cy="120" r="4"/><circle cx="559" cy="123" r="4"/><circle cx="573" cy="126" r="4"/></g>
+</g><g stroke="#d4a67e" stroke-width=".9" opacity=".9"><path d="m551 113 24-38h49M362 36l-20-16h-48M213 154l-16 25h-69"/><circle cx="550" cy="114" r="2"/><circle cx="212" cy="154" r="2"/></g>
+<g fill="#a6b0a1" font-family="monospace" font-size="9" letter-spacing="1"><text x="584" y="70">01</text><text x="292" y="16">02</text><text x="128" y="175">03</text></g>
+</svg>

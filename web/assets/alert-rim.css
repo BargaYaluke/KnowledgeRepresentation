@@ -1,0 +1,13 @@
+/* The visor glass sits above the scene but never captures a click. A
+   steady rim and a slow pulse communicate the two danger levels. */
+.alert-rim{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0}
+#field-glass[data-alert="2"] .alert-rim{
+  opacity:1;box-shadow:inset 0 0 0 2px #cb514bcc,inset 0 0 clamp(19px,3vmin,40px) #a21c285e;
+}
+#field-glass[data-alert="3"] .alert-rim{
+  box-shadow:inset 0 0 0 3px #ff7261,inset 0 0 clamp(15px,2.8vmin,35px) #ec3744b8,inset 0 0 clamp(36px,6vmin,82px) #ae253b8f;
+  opacity:.9;animation:visor-distress 2.25s ease-in-out infinite alternate;
+}
+@keyframes visor-distress{from{opacity:.5}to{opacity:.98}}
+@media(prefers-reduced-motion:reduce){#field-glass[data-alert="3"] .alert-rim{animation:none;opacity:.86}}
+body.story-crossing #game[data-screen=hq]{visibility:hidden}

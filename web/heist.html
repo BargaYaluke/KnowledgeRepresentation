@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b1b">
+<title>深渊档案 · 静默潜入</title><link rel="icon" href="/assets/dive-mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="/assets/fusion-pixel.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/heist-ui.css?v=17"><link rel="stylesheet" href="/assets/chart-board.css?v=17">
+<link rel="stylesheet" href="/assets/dive-hud.css?v=17"><link rel="stylesheet" href="/assets/scene-interactions.css?v=13">
+<link rel="stylesheet" href="/assets/mini-chart.css?v=17"><link rel="stylesheet" href="/assets/field-motion.css?v=13">
+<link rel="stylesheet" href="/assets/panels.css?v=13"><link rel="stylesheet" href="/assets/field-guide.css?v=17"><link rel="stylesheet" href="/assets/crew-pack.css?v=16">
+<link rel="stylesheet" href="/assets/dialog-layout.css?v=17">
+<link rel="stylesheet" href="/assets/alert-rim.css?v=15"><link rel="stylesheet" href="/assets/story-scenes.css?v=15"><link rel="stylesheet" href="/assets/title-v15.css?v=15">
+<script defer src="/assets/story-scenes.js?v=16"></script>
+<script defer src="/assets/mini-chart.js?v=17"></script><script defer src="/assets/heist-board.js?v=17"></script>
+<script defer src="/assets/station-interiors.js?v=17"></script><script defer src="/assets/heist-room.js?v=17"></script><script defer src="/assets/field-motion.js?v=13"></script><script defer src="/assets/crew-pack.js?v=16"></script><script defer src="/assets/field-guide.js?v=17"></script><script defer src="/assets/heist-ui.js?v=17"></script></head><body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 7h17M3 12h12M3 17h17"/></symbol>
+<symbol id="ic-power" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 9-13h-6z"/></symbol>
+<symbol id="ic-signal" viewBox="0 0 24 24"><path d="M4 20v-4m5 4v-8m5 8V8m5 12V4"/></symbol>
+<symbol id="ic-turn" viewBox="0 0 24 24"><path d="M3 10a8 8 0 1 1 1 7M3 4v6h6"/></symbol>
+<symbol id="ic-way" viewBox="0 0 24 24"><path d="m14 4 7 7-7 7m6-7H8a5 5 0 0 0-5 5v4"/></symbol>
+<symbol id="ic-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="ic-dots" viewBox="0 0 24 24"><path d="M3 12h3m4 0h3m4 0h3"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h5v-6h4v6h5V10"/></symbol>
+<symbol id="ic-log" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="ic-gear" viewBox="0 0 24 24"><path d="M4 6h4m5 0h7M4 12h9m5 0h2M4 18h2m5 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</defs></svg>
+<div id="boot-status" role="status">正在同步进度…</div>
+<noscript>请启用 JavaScript 以启动游戏。</noscript>
+<main id="title" class="cover-screen duel-cover" hidden>
+  <picture class="duel-keyart">
+    <source media="(max-aspect-ratio: 1/1)" srcset="/assets/abyss-duel-portrait-v15.webp">
+    <img src="/assets/abyss-duel-v15.webp" alt="林澈和乔安站在左侧栈台上，与右侧悬浮的红目巡卫对峙。" width="1672" height="941" loading="lazy">
+  </picture>
+  <div class="duel-shade" aria-hidden="true"></div>
+  <header class="duel-head"><span class="identity"><img src="/assets/dive-mark.svg" alt="" width="26" height="26">深海观测署</span><span class="signal" id="link-status">正在接通</span></header>
+  <div class="duel-wordmark">
+    <p class="duel-english" lang="en">ABYSS ARCHIVE</p>
+    <h1>深渊档案</h1><p class="duel-subtitle">静默潜入</p>
+  </div>
+  <div class="duel-orders">
+    <nav class="duel-menu" aria-label="主菜单">
+      <button class="duel-start" id="start" disabled><span id="start-label">开始游戏</span><span class="duel-start-arrow" aria-hidden="true"></span></button>
+      <button type="button" class="duel-resume" id="continue-old" hidden>继续原有存档</button>
+      <div class="duel-links"><button id="title-settings" disabled>设置</button></div>
+    </nav>
+    <p id="save-status" class="duel-save"></p>
+  </div>
+  <footer class="duel-cast" aria-hidden="true">
+    <div><span>潜入小队</span><b>林澈 · 乔安</b></div>
+    <div><span>站内安保</span><b>抓捕巡卫</b></div>
+  </footer>
+</main>
+<main id="game" class="game-shell" hidden>
+  <header class="topbar"><div class="identity"><img src="/assets/dive-mark.svg" alt="" width="34" height="34"><span>深渊档案</span></div>
+    <button id="hq-menu" class="bare"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>菜单</button></header>
+  <section id="hq" class="hq" hidden>
+   <div class="hq-illustration"><div class="drydock"><span class="plate-label">母船指挥室</span><h1>出航准备</h1></div><img src="/assets/cutter-plan.svg" alt="" class="cutter-plan"></div>
+   <div class="hq-body"><div class="hq-log"><h2 class="stationery-label">值班记录</h2><p id="hq-reason"></p><div id="hq-status" class="hq-status"></div><div id="hq-archive"></div></div>
+   <section class="hq-orders"><h2>选择目的地</h2><div id="hq-actions"></div></section></div>
+  </section>
+  <article class="workbench">
+    <section id="field-glass" data-lens="room" aria-label="潜水面镜">
+    <div class="scene-location" role="group" aria-label="当前舱室">
+      <small id="target-brief">潜入行动</small>
+      <h1 id="room-name">对接舱</h1>
+    </div>
+    <div class="field-readouts" role="group" aria-label="潜水仪表">
+      <span class="field-dial"><span>回合</span><b id="turn">01</b></span>
+      <button type="button" id="open-power" class="field-dial" aria-label="查看小队电力" aria-haspopup="dialog" aria-controls="overlay"><span>电力</span><b id="power">—</b></button>
+      <button type="button" id="open-intel" class="field-dial alarm-gauge" aria-label="警戒与敌情"><span>警戒</span><b id="alarm-level">Ⅰ</b></button>
+      <button type="button" id="field-menu" aria-label="小队菜单"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+    </div>
+
+      <div class="map-box" id="map-box" role="group" aria-label="战术舱图，只读" hidden><canvas id="board" aria-hidden="true"></canvas><div id="room-targets"></div></div>
+      <div class="heist-vista" id="room-vista" role="group" aria-label="本舱实景"><div class="vista-plane"><canvas id="room-backdrop" aria-hidden="true"></canvas><canvas id="room-crew" width="384" height="192" aria-hidden="true"></canvas><div id="foe-names" aria-hidden="true"></div></div></div>
+      <div id="threat-panel" class="threat-panel" role="status" hidden></div>
+      <div class="alert-rim" aria-hidden="true"></div>
+    <footer class="dive-hud">
+      <section class="navigation-hud" aria-label="导航与目标">
+        <button id="toggle-map" class="field-map-key" aria-label="展开战术舱图" aria-pressed="false" aria-controls="map-box"><svg id="mini-chart" viewBox="0 0 200 122" aria-hidden="true" focusable="false"></svg></button>
+        <div class="manifest"><div class="manifest-label"><span>行动目标</span><small id="goal-count" aria-label="已完成／已揭示的必选目标"></small></div><ol id="objectives"></ol></div>
+      </section>
+      <div class="control-hud"><div id="agents" class="agents" role="group" aria-label="队员与行动点"></div>
+      <button id="end-turn" class="end-turn">结束回合 <svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button></div>
+    </footer>
+    </section>
+  </article>
+</main>
+<dialog id="overlay" aria-labelledby="modal-title"><div class="modal-inner"><div class="modal-top"><span class="stationery-label" id="modal-kicker"></span><button id="close" class="close" aria-label="关闭窗口">×</button></div><h2 id="modal-title"></h2><div id="modal-copy"></div><div class="modal-foot" id="modal-foot"></div></div></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div><div id="fault" role="alert" hidden><span></span><button id="reconnect">重新连接</button></div>
+</body></html>
+

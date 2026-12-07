@@ -1,0 +1,227 @@
+/* Full-screen identification sequence. The game keeps the turn until a
+   command is submitted. These visual transitions have no timing callbacks. */
+dialog[data-film] {
+  --signal: #85e9e2;
+  --light: #3e8995;
+  --shade: #123944;
+  --back: #081922;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: var(--back);
+}
+dialog[data-film='hauler'] {
+  --signal: #ffcb79;
+  --light: #ab773e;
+  --shade: #42342d;
+  --back: #1a1b20;
+}
+dialog[data-film] > .dialog-header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog[data-film] #close { display: none; }
+dialog[data-film] #dialog-body { padding: 0; height: 100%; }
+.entry-card {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #f0eddd;
+  overflow: hidden;
+  background: var(--back);
+}
+.entry-header, .entry-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  padding: clamp(12px, 2vh, 22px) clamp(16px, 4.25vw, 80px);
+  background: var(--back);
+}
+.entry-header {
+  border-bottom: 1px solid var(--light);
+  color: var(--signal);
+  font: clamp(14px, 1.2vw, 20px)/1.3 var(--pixel);
+  letter-spacing: .08em;
+}
+.entry-header span, .entry-buttons, .entry-progress, .entry-segments {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.entry-header span .pixel-icon { width: 19px; height: 19px; }
+.entry-card button { min-height: 40px; }
+.entry-card button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.entry-skip, .entry-prev {
+  color: #d2d4ce;
+  font-size: 15px;
+  background: transparent;
+  border-color: #536062;
+}
+.entry-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  position: relative;
+  background: linear-gradient(112deg, var(--shade) 6%, var(--back) 77%);
+}
+.entry-plate { position: relative; min-width: 0; isolation: isolate; }
+.entry-plate::before {
+  content: "";
+  position: absolute;
+  inset: 5% -2% 5% 5%;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, #87bac013 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, #87bac013 31px 32px);
+  border-left: 1px solid var(--light);
+  border-bottom: 1px solid var(--light);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+.entry-plate::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  z-index: -1;
+  height: 10px;
+  width: 25%;
+  opacity: .65;
+  background: repeating-linear-gradient(-55deg, transparent 0 6px, var(--light) 6px 8px);
+}
+.entry-stamp {
+  position: absolute;
+  top: 3%;
+  left: 7%;
+  z-index: -1;
+  font: bold clamp(56px, 13vw, 240px)/.95 monospace;
+  color: var(--light);
+  opacity: .26;
+  letter-spacing: -.12em;
+}
+.entry-hero {
+  position: absolute;
+  width: 102%;
+  height: 94%;
+  object-fit: contain;
+  left: 0;
+  bottom: 2%;
+  image-rendering: pixelated;
+}
+.entry-asset-mark {
+  position: absolute;
+  left: 8%;
+  bottom: 8.5%;
+  padding: 2px 8px;
+  font: 13px/1.4 var(--pixel);
+  color: var(--signal);
+  background: var(--back);
+  border-left: 3px solid var(--signal);
+}
+.entry-sweep {
+  pointer-events: none;
+  position: absolute;
+  inset: 12% 6% auto;
+  height: 9%;
+  opacity: 0;
+  border-bottom: 2px solid var(--signal);
+  background: linear-gradient(transparent, #83ebe41a);
+}
+.entry-bio {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(22px, 5vh, 72px) clamp(24px, 6vw, 128px) clamp(22px, 5vh, 72px) clamp(12px, 2vw, 32px);
+}
+.entry-unit { color: var(--signal); font: clamp(15px, 1.25vw, 22px)/1.5 var(--pixel); letter-spacing: .12em; }
+dialog[data-film] #dialog-body .entry-bio h3 {
+  margin: .13em 0 .16em;
+  color: #f5f2df;
+  font: clamp(60px, 5.8vw, 112px)/1.1 var(--pixel);
+  letter-spacing: .015em;
+  text-shadow: 4px 4px 0 var(--shade);
+}
+.entry-task {
+  color: var(--signal);
+  font: clamp(18px, 1.6vw, 32px)/1.5 var(--pixel);
+  margin-bottom: clamp(16px, 2.8vh, 32px);
+}
+dialog[data-film] #dialog-body .entry-bio p {
+  font-size: clamp(16px, 1.18vw, 22px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.entry-rule {
+  border-top: 1px solid var(--light);
+  padding-top: clamp(12px, 2vh, 24px);
+  margin-top: clamp(15px, 2.2vh, 30px);
+}
+.entry-rule strong {
+  color: var(--signal);
+  font: clamp(16px, 1.3vw, 24px)/1.55 var(--pixel);
+}
+.entry-footer { border-top: 1px solid var(--light); }
+.entry-progress { color: var(--signal); font: 14px/1 monospace; }
+.entry-segments { gap: 3px; }
+.entry-segments i { width: 21px; height: 4px; background: var(--shade); }
+.entry-segments .current { background: var(--signal); }
+.entry-next, .entry-next:hover:not(:disabled), .entry-next:focus-visible {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #10252a;
+  padding: 8px 20px;
+}
+body.big dialog[data-film] #dialog-body .entry-bio p { font-size: max(1.2rem, 1.3vw); }
+@keyframes entry-machine { from { opacity: .1; transform: translateX(-14%); } to { opacity: 1; transform: none; } }
+@keyframes entry-type { from { opacity: 0; transform: translateX(1rem); } to { opacity: 1; transform: none; } }
+@keyframes entry-scan {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: .65; }
+  85% { opacity: .45; }
+  100% { opacity: 0; transform: translateY(690%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-motion='true'] .entry-hero { animation: entry-machine .52s cubic-bezier(.17,.85,.28,1) both; }
+  dialog[data-motion='true'] .entry-bio { animation: entry-type .34s .08s ease-out both; }
+  dialog[data-motion='true'] .entry-sweep { animation: entry-scan .72s .22s ease-in-out both; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .entry-header, .entry-footer { padding: 9px max(14px, env(safe-area-inset-left)); }
+  .entry-footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .entry-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(185px, 1fr) auto; }
+  .entry-bio { padding: 9px 6% 17px; }
+  .entry-plate::before { inset: 4% 4% 1%; }
+  .entry-plate::after { bottom: 1%; }
+  .entry-hero { width: 100%; height: 100%; bottom: 0; }
+  .entry-stamp { font-size: 90px; }
+  .entry-asset-mark { font-size: 12px; bottom: 3%; left: 6%; }
+  .entry-unit { font-size: 14px; }
+  dialog[data-film] #dialog-body .entry-bio h3 { display: inline-block; font-size: clamp(40px, 12vw, 63px); }
+  .entry-task { display: inline-block; margin: 0 0 0 12px; font-size: 18px; }
+  .entry-rule { padding-top: 7px; margin-top: 9px; }
+  dialog[data-film] #dialog-body .entry-bio p { line-height: 1.55; }
+  .entry-progress { gap: 5px; }
+  .entry-buttons { gap: 6px; }
+  .entry-segments i { width: 10px; }
+  .entry-buttons button { padding: 6px 9px; }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .entry-header, .entry-footer { padding: 5px 3vw; }
+  .entry-bio { padding: 10px 3vw 10px 1vw; }
+  dialog[data-film] #dialog-body .entry-bio h3 { font-size: clamp(32px, 6vw, 54px); }
+  dialog[data-film] #dialog-body .entry-bio p { font-size: 15px; line-height: 1.45; }
+  .entry-task, .entry-rule { margin: 4px 0; padding: 2px 0; }
+}

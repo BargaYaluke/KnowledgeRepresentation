@@ -1,0 +1,9 @@
+/* Both real views are painted only while the chart unfolds or stows.
+   The underlying cockpit is inert whenever the chart is the active view. */
+#field-glass[data-chart-motion] #map-box{z-index:8}
+#field-glass[data-chart-motion=closing] #map-box{pointer-events:none}
+.passage-frame{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;image-rendering:pixelated}
+@keyframes settings-shade-in{from{background-color:transparent;backdrop-filter:blur(0)}}
+@keyframes settings-shade-out{to{background-color:transparent;backdrop-filter:blur(0)}}
+#overlay[data-new-dialog][data-sheet-motion=opening]::backdrop{animation:settings-shade-in .2s ease-out both}
+#overlay[data-sheet-motion=closing]::backdrop{animation:settings-shade-out .14s ease-in both}
