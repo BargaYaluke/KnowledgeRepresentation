@@ -1,0 +1,65 @@
+/* Field instruments share the room's dark teal palette. Only the native
+   dialog owns focus; switching pages never leaves a second live layer. */
+#overlay{--panel-bg:#14292d;--panel-ink:#edf0d9;--panel-muted:#b3c9c0;color-scheme:dark;
+  background:var(--panel-bg);color:var(--panel-ink);border:1px solid #668780;border-radius:6px;box-shadow:0 16px 70px #011015b3}
+#overlay .modal-inner{color:var(--panel-ink);background:var(--panel-bg);border-top:2px solid #8cb9a7}
+#overlay .modal-top .stationery-label,#overlay .room-facts{color:var(--panel-muted)}
+#overlay #modal-title,#overlay .modal-section h3{color:#f0ecd8}
+#overlay .modal-section p,#overlay .history-list{color:#c0d0c6}
+#overlay .modal-foot{border-color:#46625c}
+#overlay .modal-foot:empty,.modal-top .stationery-label:empty{display:none}
+#overlay .close{margin-left:auto;width:38px;height:38px;color:#becfc3;background:transparent;border-color:#496661}
+#overlay button{color:#e5e9d6;border-color:#638078;background:#1c3535}
+#overlay button:hover:enabled{color:#fff2d6;background:#2a4240;border-color:#9dbda9}
+#overlay .gold{background:#bcd6ba;color:#1b302b;border-color:#c8dfbe}
+#overlay .gold:hover:enabled{background:#cde3c9;color:#172922}
+#overlay .danger-action{color:#ffb79e;border-color:#a56e5d}
+#overlay[data-sheet-motion=closing]{pointer-events:none}
+/* A wide chart-table menu, with one illustrated entry for the briefing. */
+#overlay[data-view=menu] .modal-inner{padding:clamp(18px,3.4vw,36px);background:#142b30;border-top-color:#97c9ba}
+#overlay[data-view=menu] .modal-top{min-height:0}
+#overlay[data-view=menu] .close{position:absolute;right:clamp(14px,2.5vw,26px);top:clamp(14px,2.4vw,24px)}
+#overlay[data-view=menu] #modal-title{font:clamp(28px,3.3vw,40px)/1.25 var(--pixel);margin:8px 42px 24px 0}
+.index-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#overlay .index-row{position:relative;display:grid;align-content:start;gap:14px;text-align:left;min-width:0;
+  padding:20px 16px;border:1px solid #4d7472;border-radius:3px;background:#19353a}
+#overlay .index-row:hover:enabled{background-color:#254749;border-color:#a9cbbb}
+.index-row .ic{width:23px;height:23px;color:#9fc8b8}
+.index-copy{display:grid;gap:4px;min-width:0}
+.index-copy strong{font:650 clamp(17px,1.9vw,20px)/1.45 var(--text)}
+.index-copy small{font:14px/1.45 var(--text);color:#b6cbc2}
+.index-next{position:absolute;right:12px;top:16px;font:22px/1 sans-serif;color:#a0beb1}
+#overlay .index-row[data-open=background]{grid-column:1/-1;min-height:114px;align-content:center;padding:16px clamp(18px,3vw,30px);
+  background:#213d40;isolation:isolate;overflow:hidden}
+#overlay .index-row[data-open=background]::before{content:"";position:absolute;z-index:-1;inset:0 12px 0 36%;
+  background:url('/assets/cutter-plan.svg') right center/contain no-repeat;opacity:.37;pointer-events:none}
+#overlay .index-row[data-open=background]:hover:enabled{background-color:#2b4a4b}
+.index-row[data-open=background] .ic{display:none}
+.index-row[data-open=background] strong{font:clamp(22px,2.3vw,29px)/1.4 var(--pixel);color:#f6e1ae}
+.index-row[data-open=background] .index-next{top:50%;transform:translateY(-50%);right:17px}
+.menu-support{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid #466663;margin-top:18px;padding-top:13px}
+.menu-support>span{font:13px/1.35 var(--text);color:#a9c2b7}
+.menu-support button{min-height:42px}
+@media(max-width:520px){
+  .index-list{grid-template-columns:minmax(0,1fr);gap:8px}
+  #overlay .index-row{grid-template-columns:auto 1fr;align-items:center;align-content:center;column-gap:14px;min-height:66px;padding:9px 30px 9px 16px}
+  .index-row .index-next{top:50%;transform:translateY(-50%)}
+  #overlay .index-row[data-open=background]{grid-template-columns:1fr;min-height:92px}
+  #overlay .index-row[data-open=background]::before{inset:0 8px 0 40%;opacity:.24}
+}
+@media(max-height:480px) and (min-width:521px){
+  #overlay[data-view=menu] .modal-inner{padding:13px 21px}
+  #overlay[data-view=menu] #modal-title{margin:3px 40px 12px 0;font-size:26px}
+  #overlay .index-row{padding:11px 14px;gap:5px}
+  #overlay .index-row[data-open=background]{min-height:61px;padding:5px 14px}
+  .menu-support{margin-top:8px;padding-top:7px}
+}
+#overlay button,#game button:not(.scene-hit),.cover-menu button{
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease,translate .10s ease-out}
+#overlay button:active:enabled,#game button:active:enabled:not(.scene-hit),.cover-menu button:active:enabled{translate:0 1px}
+#overlay button:focus-visible{outline:2px solid #f0cc8a;outline-offset:2px}
+#field-glass .manifest-label{min-height:0;padding:2px 0 4px;cursor:default;pointer-events:none;text-decoration:none}
+@media (orientation:landscape) and (max-height:520px){
+  #field-glass .manifest-label{min-height:0;width:auto;padding:0 4px 3px}
+  #field-glass #objectives{position:static;margin:0 4px 3px;white-space:normal}
+}
